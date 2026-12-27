@@ -74,4 +74,22 @@ flow7 = Dataflow(payment_gateway, order_service, "Результат оплат�
 flow7.protocol = "HTTPS"
 flow7.controls.isEncrypted = True
 
+#протоколы и параметры защиты компонентов
+web_app.protocol = "HTTPS"
+web_app.controls.isEncrypted = True
+
+api_gateway.protocol = "HTTPS"
+api_gateway.controls.isEncrypted = True
+
+order_service.protocol = "gRPC"
+order_db.protocol = "SQL"
+session_store.protocol = "Redis"
+
+payment_gateway.protocol = "HTTPS"
+payment_gateway.controls.isEncrypted = True
+
+#результат оплаты как ответ на запрос платежа
+flow7.isResponse = True
+flow7.responseTo = flow5
+
 tm.process()
